@@ -1,0 +1,320 @@
+<!doctype html>
+<!--
+  日次脆弱性ブリーフ テンプレート
+  ==========================================================================
+  使い方: このファイルを vuln/YYYY-MM-DD.html としてコピーし、置換対象 を置換する。
+  ファイル名が YYYY-MM-DD.html 形式でないHTMLは、トップページの一覧に載らない。
+
+  トップページ（assets/app.js）が解析する要素:
+    article.case              … 脆弱性1件。data-* 属性を最優先で読む。
+      data-cve                … CVE番号（例: CVE-2026-18577）
+      data-priority           … P1 / P2 / P3
+      data-product            … 対象製品名
+      data-exploited          … true / false / unknown
+      data-kev                … true / false / unknown
+      data-poc                … true / false / unknown
+      data-cvss / data-fixed  … 任意（表示用）
+    .case h3                  … 見出し（data-cve が無い場合のフォールバック）
+    .product                  … 対象製品（data-product が無い場合のフォールバック）
+    .lead                     … 1〜2行の概要（一覧カードに表示）
+    .badge                    … 状態バッジ（data-* が無い場合のフォールバック解析対象）
+    .summary-card             … 優先度サマリーのカード
+
+  data-* を省略した場合はバッジ文言から推定するが、判定精度が落ちる。
+  可能な限り data-* を付けること。
+  ==========================================================================
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>2026-11-30 日次脆弱性ブリーフ — AI Vulnerability Intelligence</title>
+<link rel="stylesheet" href="../assets/report.css">
+</head>
+<body data-report-date="2026-11-30" data-case-count="3">
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="report-header">
+  <div class="wrap">
+    <p class="eyebrow"><a href="../index.html">AI Vulnerability Intelligence</a> ／ SOC向け 日次脆弱性ブリーフ</p>
+    <h1>2026年11月30日（月）の脆弱性ブリーフ</h1>
+    <dl class="report-meta">
+      <div><dt>生成日時</dt><dd>2026-11-30 07:56 JST</dd></div>
+      <div><dt>調査対象期間</dt><dd>2026-11-23 〜 2026-11-30</dd></div>
+      <div><dt>掲載件数</dt><dd>3 件（P1: 3 ／ P2: 0 ／ P3: 0）</dd></div>
+    </dl>
+    <!-- 前日・翌日のファイルが存在しない場合は <a> ではなく
+         <span class="nav-btn is-disabled" aria-disabled="true"> を使う -->
+    <nav class="report-nav" aria-label="レポートの移動">
+      <span class="nav-btn is-disabled" aria-disabled="true">← 前日レポートなし</span>
+      <span class="nav-btn is-disabled" aria-disabled="true">翌日レポートなし →</span>
+      <a class="nav-btn is-home" href="../index.html">レポート一覧へ戻る</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="conclusion" aria-labelledby="conclusionHeading">
+    <h2 id="conclusionHeading">今日の結論</h2>
+    <p class="conclusion-body">
+      <strong>WP Rocketの更新と公開Webサイトの侵害調査を優先。</strong>
+      11月27日に攻撃観測が公表された。DrupalとGeoServerも同日のKEV追加を公的機関が確認している。Mitelの新規CVEも調査したが実悪用報告のある対象を優先した。
+    </p>
+    <dl class="conclusion-points">
+      <div><dt>最優先で確認すべき製品</dt><dd>WP Rocket</dd></div>
+      <div><dt>推奨アクション</dt><dd>修正版適用、公開範囲制限、過去ログと侵害痕跡の確認</dd></div>
+      <div><dt>対応期限</dt><dd>即時対応推奨。KEVの正式期限は確認できず。</dd></div>
+      <div><dt>今日読むべき理由</dt><dd>WP Rocket攻撃観測、Drupal・GeoServerのKEV追加（11月27日）</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="summaryHeading">
+    <div class="section-head">
+      <h2 id="summaryHeading">優先度サマリー</h2>
+      <p class="section-note">SOC Priority順。カードから詳細へ移動できます。</p>
+    </div>
+    <div class="summary-list">
+
+      <!-- 脆弱性1件につき1枚。badge のクラスは p1 / p2 / p3、
+           状態は on（該当・危険） / warn（注意） / off（非該当） / na（不明） -->
+      <a class="summary-card" href="#CVE-2026-125812" data-priority="P1">
+        <span class="badge p1" data-glyph="■">P1 即時確認</span>
+        <span class="card-cve">CVE-2026-125812</span>
+        <span class="card-product">WP Rocket 3.24.2未満（対象機能有効時）</span>
+        <span class="card-lead">WordPressキャッシュプラグインで認証不要のPHPコード実行が可能。11月27日に攻撃観測が公表された。</span>
+        <span class="badges">
+          <span class="badge on" data-glyph="●">実悪用あり</span>
+          <span class="badge na" data-glyph="■">CISA KEV確認できず</span>
+          <span class="badge na" data-glyph="■">公開PoC確認できず</span>
+        </span>
+        <span class="card-fixed"><span>修正版:</span> 3.24.2以降</span>
+      </a>
+      <a class="summary-card" href="#CVE-2026-136716" data-priority="P1">
+        <span class="badge p1" data-glyph="■">P1 即時確認</span>
+        <span class="card-cve">CVE-2026-136716</span>
+        <span class="card-product">Drupal Core 10.6.23未満、11.0〜11.3.23未満、11.4.0〜11.4.14未満</span>
+        <span class="card-lead">特定の不完全なインストール状態でサイト乗っ取りが可能。11月27日にKEV追加。</span>
+        <span class="badges">
+          <span class="badge on" data-glyph="●">実悪用あり</span>
+          <span class="badge on" data-glyph="●">CISA KEV掲載</span>
+          <span class="badge na" data-glyph="■">公開PoC確認できず</span>
+        </span>
+        <span class="card-fixed"><span>修正版:</span> 10.6.23 / 11.3.23 / 11.4.14</span>
+      </a>
+      <a class="summary-card" href="#CVE-2026-120705" data-priority="P1">
+        <span class="badge p1" data-glyph="■">P1 即時確認</span>
+        <span class="card-cve">CVE-2026-120705</span>
+        <span class="card-product">GeoServer 2.27.7 / 2.28.6 / 3.0.2 各系列の修正前</span>
+        <span class="card-lead">認証不要のXMLインジェクション。複数の脆弱性と組み合わせた重大侵害の危険がある。11月27日にKEV追加。</span>
+        <span class="badges">
+          <span class="badge on" data-glyph="●">実悪用あり</span>
+          <span class="badge on" data-glyph="●">CISA KEV掲載</span>
+          <span class="badge na" data-glyph="■">公開PoC確認できず</span>
+        </span>
+        <span class="card-fixed"><span>修正版:</span> 2.27.7 / 2.28.6 / 3.0.2</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="detailHeading">
+    <div class="section-head">
+      <h2 id="detailHeading">詳細</h2>
+      <p class="section-note">SOC Priorityは、AIが公開情報から判定した運用優先度です（CVSSとは別軸）。</p>
+    </div>
+
+    <article class="case" id="CVE-2026-125812"
+      data-cve="CVE-2026-125812"
+      data-priority="P1"
+      data-product="WP Rocket"
+      data-exploited="true"
+      data-kev="unknown"
+      data-poc="unknown"
+      data-cvss="9.8"
+      data-fixed="3.24.2以降">
+      <div class="case-head">
+        <span class="badge p1" data-glyph="■">P1 即時確認</span>
+        <h3>CVE-2026-125812</h3>
+      </div>
+      <p class="product">WP Rocket 3.24.2未満（対象機能有効時）</p>
+      <p class="lead">WordPressキャッシュプラグインで認証不要のPHPコード実行が可能。11月27日に攻撃観測が公表された。</p>
+      <div class="badges">
+        <span class="badge on" data-glyph="●">実悪用あり</span>
+        <span class="badge na" data-glyph="■">CISA KEV確認できず</span>
+        <span class="badge na" data-glyph="■">公開PoC確認できず</span>
+        <span class="badge na" data-glyph="■">CVSS 9.8</span>
+      </div>
+      <dl class="facts">
+        <div><dt>CVSS</dt><dd>9.8 / Critical (CVSS v3.1)</dd></div>
+        <div><dt>攻撃条件</dt><dd class="is-alert">ネットワーク経由・認証不要。CSS背景画像の遅延読み込みまたはフォントのローカルホスト機能が有効。</dd></div>
+        <div><dt>実悪用</dt><dd class="is-alert">攻撃試行を11月25日から観測（成功侵害件数は確認できず）</dd></div>
+        <div><dt>CISA KEV</dt><dd>確認できず</dd></div>
+        <div><dt>公開PoC</dt><dd class="is-warn">確認できず（候補の実装直接確認不足。実行・取得なし）</dd></div>
+        <div><dt>影響バージョン</dt><dd>3.24.2未満（対象機能有効時）</dd></div>
+        <div><dt>修正版</dt><dd class="is-ok">3.24.2以降</dd></div>
+      </dl>
+      <div class="block">
+        <h4>推奨対処</h4>
+        <p>直ちに更新。困難なら対象の2機能を無効化する。更新前の侵害痕跡も確認する。</p>
+      </div>
+      <div class="block reason">
+        <h4>AIによる注目理由</h4>
+        <p>公開Webサイトへの自動化された攻撃が観測され、初動対応を要する。</p>
+      </div>
+      <div class="block">
+        <h4>SOC向け推奨アクション</h4>
+        <!-- 全脆弱性で同じ文面にせず、製品特性・攻撃条件に合わせて調整すること -->
+        <ul class="checklist">
+          <li><label><input type="checkbox"><span>WordPressのプラグイン台帳を確認</span></label></li>
+          <li><label><input type="checkbox"><span>バージョンと対象機能の設定を確認</span></label></li>
+          <li><label><input type="checkbox"><span>公開サイトのWAFログを確認</span></label></li>
+          <li><label><input type="checkbox"><span>Patchstack公表のIOCと照合</span></label></li>
+          <li><label><input type="checkbox"><span>不審なPHPファイル、Webサーバの外部通信を調査</span></label></li>
+        </ul>
+      </div>
+      <div class="block">
+        <h4>情報源</h4>
+        <ul class="sources">
+          <li>Patchstack（CNA）</li>
+          <li><a href="https://www.patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/" target="_blank" rel="noopener noreferrer">Patchstack 11月27日 攻撃観測</a></li>
+        <li><a href="https://cve.bz/cve/CVE-2026-125812" target="_blank" rel="noopener noreferrer">PoC候補の索引（実装直接確認なし）</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="case" id="CVE-2026-136716"
+      data-cve="CVE-2026-136716"
+      data-priority="P1"
+      data-product="Drupal Core"
+      data-exploited="true"
+      data-kev="true"
+      data-poc="unknown"
+      data-cvss="unknown"
+      data-fixed="10.6.23 / 11.3.23 / 11.4.14">
+      <div class="case-head">
+        <span class="badge p1" data-glyph="■">P1 即時確認</span>
+        <h3>CVE-2026-136716</h3>
+      </div>
+      <p class="product">Drupal Core 10.6.23未満、11.0〜11.3.23未満、11.4.0〜11.4.14未満</p>
+      <p class="lead">特定の不完全なインストール状態でサイト乗っ取りが可能。11月27日にKEV追加。</p>
+      <div class="badges">
+        <span class="badge on" data-glyph="●">実悪用あり</span>
+        <span class="badge on" data-glyph="●">CISA KEV掲載</span>
+        <span class="badge na" data-glyph="■">公開PoC確認できず</span>
+        <span class="badge na" data-glyph="■">CVSS unknown</span>
+      </div>
+      <dl class="facts">
+        <div><dt>CVSS</dt><dd>確認できず（Drupal独自評価21/25）</dd></div>
+        <div><dt>攻撃条件</dt><dd class="is-alert">インストーラが外部から到達可能で、特定のインストール状態にあること。認証不要。</dd></div>
+        <div><dt>実悪用</dt><dd class="is-alert">実悪用報告あり</dd></div>
+        <div><dt>CISA KEV</dt><dd>11月27日掲載（カナダ公的機関確認、CISA原本直接照合なし）</dd></div>
+        <div><dt>公開PoC</dt><dd class="is-warn">確認できず（候補の実装直接確認不足。実行・取得なし）</dd></div>
+        <div><dt>影響バージョン</dt><dd>10.6.23未満、11.0〜11.3.23未満、11.4.0〜11.4.14未満</dd></div>
+        <div><dt>修正版</dt><dd class="is-ok">10.6.23 / 11.3.23 / 11.4.14</dd></div>
+      </dl>
+      <div class="block">
+        <h4>推奨対処</h4>
+        <p>修正版へ更新しupdate.phpを実行。インストーラを保護し、サポート終了系列は移行する。</p>
+      </div>
+      <div class="block reason">
+        <h4>AIによる注目理由</h4>
+        <p>公式が実悪用を確認し、前回修正済みでも条件次第で侵害される。KEV追加を受け再掲載。</p>
+      </div>
+      <div class="block">
+        <h4>SOC向け推奨アクション</h4>
+        <!-- 全脆弱性で同じ文面にせず、製品特性・攻撃条件に合わせて調整すること -->
+        <ul class="checklist">
+          <li><label><input type="checkbox"><span>Drupal公開サイトを棚卸し</span></label></li>
+          <li><label><input type="checkbox"><span>修正版とDB更新の実施を確認</span></label></li>
+          <li><label><input type="checkbox"><span>インストーラの外部到達性を確認</span></label></li>
+          <li><label><input type="checkbox"><span>user 1のメールアドレスと権限変更を調査</span></label></li>
+          <li><label><input type="checkbox"><span>不審な管理操作とファイル改変を調査</span></label></li>
+        </ul>
+      </div>
+      <div class="block">
+        <h4>情報源</h4>
+        <ul class="sources">
+          <li>SA-CORE-2026-019</li>
+          <li><a href="https://www.drupal.org/sa-core-2026-019" target="_blank" rel="noopener noreferrer">Drupal公式 SA-CORE-2026-019</a></li>
+        <li><a href="https://www.cyber.gc.ca/en/alerts-advisories/drupal-security-advisory-av26-1209" target="_blank" rel="noopener noreferrer">カナダ Cyber Centre 11月27日更新</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="case" id="CVE-2026-120705"
+      data-cve="CVE-2026-120705"
+      data-priority="P1"
+      data-product="GeoServer"
+      data-exploited="true"
+      data-kev="true"
+      data-poc="unknown"
+      data-cvss="8.6"
+      data-fixed="2.27.7 / 2.28.6 / 3.0.2">
+      <div class="case-head">
+        <span class="badge p1" data-glyph="■">P1 即時確認</span>
+        <h3>CVE-2026-120705</h3>
+      </div>
+      <p class="product">GeoServer 2.27.7 / 2.28.6 / 3.0.2 各系列の修正前</p>
+      <p class="lead">認証不要のXMLインジェクション。複数の脆弱性と組み合わせた重大侵害の危険がある。11月27日にKEV追加。</p>
+      <div class="badges">
+        <span class="badge on" data-glyph="●">実悪用あり</span>
+        <span class="badge on" data-glyph="●">CISA KEV掲載</span>
+        <span class="badge na" data-glyph="■">公開PoC確認できず</span>
+        <span class="badge na" data-glyph="■">CVSS 8.6</span>
+      </div>
+      <dl class="facts">
+        <div><dt>CVSS</dt><dd>8.6 (CVSS v3.1、二次情報)</dd></div>
+        <div><dt>攻撃条件</dt><dd class="is-alert">ネットワーク経由・認証不要。WFSが到達可能。</dd></div>
+        <div><dt>実悪用</dt><dd class="is-alert">実悪用報告あり</dd></div>
+        <div><dt>CISA KEV</dt><dd>11月27日掲載（カナダ公的機関確認、CISA原本直接照合なし）</dd></div>
+        <div><dt>公開PoC</dt><dd class="is-warn">確認できず（候補の実装直接確認不足。実行・取得なし）</dd></div>
+        <div><dt>影響バージョン</dt><dd>2.27.7 / 2.28.6 / 3.0.2 各系列の修正前</dd></div>
+        <div><dt>修正版</dt><dd class="is-ok">2.27.7 / 2.28.6 / 3.0.2</dd></div>
+      </dl>
+      <div class="block">
+        <h4>推奨対処</h4>
+        <p>修正版へ更新し、関連CVEも一括修正。更新まで公開範囲を制限。2.27系列はサポート対象系列へ移行する。</p>
+      </div>
+      <div class="block reason">
+        <h4>AIによる注目理由</h4>
+        <p>公的機関が実悪用とKEV追加を報告。公開GIS基盤の侵害につながるため再掲載。</p>
+      </div>
+      <div class="block">
+        <h4>SOC向け推奨アクション</h4>
+        <!-- 全脆弱性で同じ文面にせず、製品特性・攻撃条件に合わせて調整すること -->
+        <ul class="checklist">
+          <li><label><input type="checkbox"><span>公開GISサーバとコンテナを棚卸し</span></label></li>
+          <li><label><input type="checkbox"><span>GeoServerと依存ライブラリの更新を確認</span></label></li>
+          <li><label><input type="checkbox"><span>WFSの外部公開範囲を確認</span></label></li>
+          <li><label><input type="checkbox"><span>異常なWFSリクエストと設定変更を調査</span></label></li>
+          <li><label><input type="checkbox"><span>Javaの異常な子プロセスと外部通信を調査</span></label></li>
+        </ul>
+      </div>
+      <div class="block">
+        <h4>情報源</h4>
+        <ul class="sources">
+          <li>AV26-1207</li>
+          <li><a href="https://geoserver.org/vulnerability/2026/11/23/cve-update.html" target="_blank" rel="noopener noreferrer">GeoServer公式 11月23日</a></li>
+        <li><a href="https://www.cyber.gc.ca/en/alerts-advisories/geoserver-security-advisory-av26-1207" target="_blank" rel="noopener noreferrer">カナダ Cyber Centre 11月27日更新（関連CVE-2026-129243もKEV追加）</a></li>
+          <li><a href="https://www.techgeeks.org/security-notice-geoserver-xml-authorization-november-27-2026-cisa-kev/" target="_blank" rel="noopener noreferrer">CVSS補足</a></li>
+        </ul>
+      </div>
+    </article>
+
+  </section>
+
+  <p class="disclaimer">
+    <strong>SOC Priorityは、AIが公開情報をもとに判定した独自の運用優先度です。</strong>
+    CVSSやベンダーの深刻度評価とは異なります。公開PoCへのリンクは安全性を確認したものではなく、検証環境以外で実行しないでください。
+  </p>
+
+  <footer class="report-footer">
+    <p>生成: AI Vulnerability Intelligence ／ 公開情報にもとづく自動整理</p>
+    <p><a href="../index.html">レポート一覧へ戻る</a></p>
+  </footer>
+
+</main>
+</body>
+</html>
