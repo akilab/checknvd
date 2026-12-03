@@ -1,0 +1,222 @@
+<!doctype html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>2026-12-04 日次脆弱性ブリーフ — AI Vulnerability Intelligence</title>
+<link rel="stylesheet" href="../assets/report.css">
+</head>
+<body data-report-date="2026-12-04" data-case-count="2">
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="report-header">
+  <div class="wrap">
+    <p class="eyebrow"><a href="../index.html">AI Vulnerability Intelligence</a> ／ SOC向け 日次脆弱性ブリーフ</p>
+    <h1>2026年12月4日（金）の脆弱性ブリーフ</h1>
+    <dl class="report-meta">
+      <div><dt>生成日時</dt><dd>2026-12-04 07:56 JST</dd></div>
+      <div><dt>調査対象期間</dt><dd>2026-11-27 〜 2026-12-04</dd></div>
+      <div><dt>掲載件数</dt><dd>2 件（P1: 2 ／ P2: 0 ／ P3: 0）</dd></div>
+    </dl>
+    
+    <nav class="report-nav" aria-label="レポートの移動">
+      <span class="nav-btn is-disabled" aria-disabled="true">← 前日レポートなし</span>
+      <span class="nav-btn is-disabled" aria-disabled="true">翌日レポートなし →</span>
+      <a class="nav-btn is-home" href="../index.html">レポート一覧へ戻る</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="conclusion" aria-labelledby="conclusionHeading">
+    <h2 id="conclusionHeading">今日の結論</h2>
+    <p class="conclusion-body">
+      <strong>TeamCityとWatchGuard Endpoint Securityの修正状況を確認する。</strong>
+      12月2日公表の重大脆弱性を選定。CI/CDと端末保護の双方で影響が波及する可能性がある。
+    </p>
+    <dl class="conclusion-points">
+      <div><dt>最優先で確認すべき製品</dt><dd>JetBrains TeamCity On-Premises</dd></div>
+      <div><dt>推奨アクション</dt><dd>修正版適用と侵害兆候の確認</dd></div>
+      <div><dt>対応期限</dt><dd>設定なし（早急な対応を推奨）</dd></div>
+      <div><dt>今日読むべき理由</dt><dd>新規公表。CISA KEV原本・公開PoCは直接確認不十分。</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="summaryHeading">
+    <div class="section-head">
+      <h2 id="summaryHeading">優先度サマリー</h2>
+      <p class="section-note">SOC Priority順。カードから詳細へ移動できます。</p>
+    </div>
+    <div class="summary-list">
+
+      
+      <a class="summary-card" href="#CVE-2026-136858" data-priority="P1">
+        <span class="badge p1" data-glyph="■">P1 即時確認</span>
+        <span class="card-cve">CVE-2026-136858</span>
+        <span class="card-product">JetBrains TeamCity On-Premises 2026.1.7、2026.2.3、2026.3より前の未修正系列</span>
+        <span class="card-lead">エージェント登録時の認証回避により、正規ビルドエージェントのなりすましとビルド情報の侵害が可能。</span>
+        <span class="badges">
+          <span class="badge na" data-glyph="■">実悪用未確認</span>
+          <span class="badge na" data-glyph="■">KEV原本未確認</span>
+          <span class="badge na" data-glyph="■">公開PoC不明</span>
+        </span>
+        <span class="card-fixed"><span>修正版:</span> 2026.1.7 / 2026.2.3 / 2026.3</span>
+      </a>
+<a class="summary-card" href="#CVE-2026-138716" data-priority="P1">
+        <span class="badge p1" data-glyph="■">P1 即時確認</span>
+        <span class="card-cve">CVE-2026-138716</span>
+        <span class="card-product">WatchGuard Endpoint Security Windows版 8.00.26.00013未満</span>
+        <span class="card-lead">POP3解析処理のスタックバッファオーバーフローにより遠隔コード実行またはカーネル障害が生じ得る。</span>
+        <span class="badges">
+          <span class="badge na" data-glyph="■">実悪用未確認</span>
+          <span class="badge na" data-glyph="■">KEV原本未確認</span>
+          <span class="badge na" data-glyph="■">公開PoC不明</span>
+        </span>
+        <span class="card-fixed"><span>修正版:</span> 8.00.26.00013以降</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="detailHeading">
+    <div class="section-head">
+      <h2 id="detailHeading">詳細</h2>
+      <p class="section-note">SOC Priorityは、AIが公開情報から判定した運用優先度です（CVSSとは別軸）。</p>
+    </div>
+
+    <article class="case" id="CVE-2026-136858"
+      data-cve="CVE-2026-136858"
+      data-priority="P1"
+      data-product="JetBrains TeamCity On-Premises"
+      data-exploited="unknown"
+      data-kev="unknown"
+      data-poc="unknown"
+      data-cvss="9.1"
+      data-fixed="2026.1.7 / 2026.2.3 / 2026.3">
+      <div class="case-head">
+        <span class="badge p1" data-glyph="■">P1 即時確認</span>
+        <h3>CVE-2026-136858</h3>
+      </div>
+      <p class="product">JetBrains TeamCity On-Premises 2026.1.7、2026.2.3、2026.3より前の未修正系列</p>
+      <p class="lead">エージェント登録時の認証回避により、正規ビルドエージェントのなりすましとビルド情報の侵害が可能。</p>
+      <div class="badges">
+        <span class="badge na" data-glyph="■">実悪用未確認</span>
+        <span class="badge na" data-glyph="■">KEV原本未確認</span>
+        <span class="badge na" data-glyph="■">公開PoC不明</span>
+        <span class="badge na" data-glyph="■">CVSS 9.1</span>
+      </div>
+      <dl class="facts">
+        <div><dt>CVSS</dt><dd>9.1 / Critical (CVSS v3.1)</dd></div>
+        <div><dt>攻撃条件</dt><dd class="is-alert">HTTP(S)到達性、認証不要</dd></div>
+        <div><dt>実悪用</dt><dd class="is-alert">報告なし（CISA ADPの二次情報）</dd></div>
+        <div><dt>CISA KEV</dt><dd>未掲載との二次情報、原本未照合</dd></div>
+        <div><dt>公開PoC</dt><dd class="is-warn">確認できず（検索結果に実装なし、確認不十分）</dd></div>
+        <div><dt>影響バージョン</dt><dd>2026.1.7、2026.2.3、2026.3より前の未修正系列</dd></div>
+        <div><dt>修正版</dt><dd class="is-ok">2026.1.7 / 2026.2.3 / 2026.3</dd></div>
+      </dl>
+      <div class="block">
+        <h4>推奨対処</h4>
+        <p>修正版へ更新。2021.2以降は公式セキュリティパッチプラグインも選択肢。管理アクセスを制限し、漏えいが疑われる認証情報を更新する。</p>
+      </div>
+      <div class="block reason">
+        <h4>AIによる注目理由</h4>
+        <p>CI/CD基盤の侵害は成果物や配布先に波及し得るためP1。12月2日公表。</p>
+      </div>
+      <div class="block">
+        <h4>SOC向け推奨アクション</h4>
+        
+        <ul class="checklist">
+          <li><label><input type="checkbox"><span>オンプレミスサーバを棚卸し</span></label></li>
+          <li><label><input type="checkbox"><span>サーバ側の修正適用を確認</span></label></li>
+          <li><label><input type="checkbox"><span>HTTP(S)到達範囲を制限</span></label></li>
+          <li><label><input type="checkbox"><span>エージェント登録・接続元の変化を調査</span></label></li>
+          <li><label><input type="checkbox"><span>ビルドログ・成果物の完全性と秘密情報へのアクセスを確認</span></label></li>
+        </ul>
+      </div>
+      <div class="block">
+        <h4>情報源</h4>
+        <ul class="sources">
+          <li>CVE-2026-136858</li>
+          <li><a href="https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/" target="_blank" rel="noopener noreferrer">JetBrains公式告知（RSS転載で内容確認）</a></li>
+<li><a href="https://cve.publicdato.com/cve/CVE-2026-136858" target="_blank" rel="noopener noreferrer">補足情報</a></li>
+        </ul>
+      </div>
+    </article>
+<article class="case" id="CVE-2026-138716"
+      data-cve="CVE-2026-138716"
+      data-priority="P1"
+      data-product="WatchGuard Endpoint Security"
+      data-exploited="unknown"
+      data-kev="unknown"
+      data-poc="unknown"
+      data-cvss="9.0"
+      data-fixed="8.00.26.00013以降">
+      <div class="case-head">
+        <span class="badge p1" data-glyph="■">P1 即時確認</span>
+        <h3>CVE-2026-138716</h3>
+      </div>
+      <p class="product">WatchGuard Endpoint Security Windows版 8.00.26.00013未満</p>
+      <p class="lead">POP3解析処理のスタックバッファオーバーフローにより遠隔コード実行またはカーネル障害が生じ得る。</p>
+      <div class="badges">
+        <span class="badge na" data-glyph="■">実悪用未確認</span>
+        <span class="badge na" data-glyph="■">KEV原本未確認</span>
+        <span class="badge na" data-glyph="■">公開PoC不明</span>
+        <span class="badge na" data-glyph="■">CVSS 9.0</span>
+      </div>
+      <dl class="facts">
+        <div><dt>CVSS</dt><dd>9.0 / Critical (CVSS v4.0)</dd></div>
+        <div><dt>攻撃条件</dt><dd class="is-alert">ネットワーク経由・認証不要、対象POP3処理への到達</dd></div>
+        <div><dt>実悪用</dt><dd class="is-alert">確認できず</dd></div>
+        <div><dt>CISA KEV</dt><dd>確認できず</dd></div>
+        <div><dt>公開PoC</dt><dd class="is-warn">確認できず（検索結果に実装なし、確認不十分）</dd></div>
+        <div><dt>影響バージョン</dt><dd>Windows版 8.00.26.00013未満</dd></div>
+        <div><dt>修正版</dt><dd class="is-ok">8.00.26.00013以降</dd></div>
+      </dl>
+      <div class="block">
+        <h4>推奨対処</h4>
+        <p>修正版へ更新。不要なPOP3通信を制限する（SOC独自緩和案）。公式の代替緩和策は確認できず。</p>
+      </div>
+      <div class="block reason">
+        <h4>AIによる注目理由</h4>
+        <p>端末保護製品そのものへの攻撃で多数端末の保護と稼働に影響するためP1。12月2日公表。</p>
+      </div>
+      <div class="block">
+        <h4>SOC向け推奨アクション</h4>
+        
+        <ul class="checklist">
+          <li><label><input type="checkbox"><span>Windows端末の製品導入状況を確認</span></label></li>
+          <li><label><input type="checkbox"><span>管理コンソールで修正版配布率を確認</span></label></li>
+          <li><label><input type="checkbox"><span>POP3通信の利用状況を確認</span></label></li>
+          <li><label><input type="checkbox"><span>異常なメール通信とカーネル障害を照合</span></label></li>
+          <li><label><input type="checkbox"><span>保護サービス停止や端末の異常動作を調査</span></label></li>
+        </ul>
+      </div>
+      <div class="block">
+        <h4>情報源</h4>
+        <ul class="sources">
+          <li>CVE-2026-138716</li>
+          <li><a href="https://psirt.watchguard.com/CVE-2026-138716/" target="_blank" rel="noopener noreferrer">WatchGuard PSIRT（12月2日）</a></li>
+<li><a href="https://psirt.watchguard.com/" target="_blank" rel="noopener noreferrer">補足情報</a></li>
+        </ul>
+      </div>
+    </article>
+
+  </section>
+
+  <p>調査情報源：WatchGuard PSIRT、JetBrains告知のRSS転載、CVE Brief、KEV二次集計、ニュース検索。KEV原本は未照合。PoCの実行・取得・解析なし。その他の候補は公式照合不足のため掲載見送り。</p>
+<p class="disclaimer">
+    <strong>SOC Priorityは、AIが公開情報をもとに判定した独自の運用優先度です。</strong>
+    CVSSやベンダーの深刻度評価とは異なります。公開PoCへのリンクは安全性を確認したものではなく、検証環境以外で実行しないでください。
+  </p>
+
+  <footer class="report-footer">
+    <p>生成: AI Vulnerability Intelligence ／ 公開情報にもとづく自動整理</p>
+    <p><a href="../index.html">レポート一覧へ戻る</a></p>
+  </footer>
+
+</main>
+</body>
+</html>
